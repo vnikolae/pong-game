@@ -1,0 +1,131 @@
+:root {
+  color-scheme: dark;
+  --bg-top: #0f172a;
+  --bg-bottom: #020617;
+  --panel: rgba(15, 23, 42, 0.82);
+  --line: rgba(148, 163, 184, 0.35);
+  --text: #e2e8f0;
+  --accent: #f97316;
+  --accent-soft: rgba(249, 115, 22, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Trebuchet MS", "Verdana", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top, rgba(249, 115, 22, 0.16), transparent 30%),
+    linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+}
+
+.page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.panel {
+  width: min(960px, 100%);
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--panel);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(12px);
+}
+
+.hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.scoreboard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.divider {
+  color: var(--accent);
+}
+
+.status {
+  flex: 1;
+  text-align: center;
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+#restart-button {
+  border: 1px solid rgba(249, 115, 22, 0.55);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--text);
+  padding: 10px 18px;
+  font: inherit;
+  cursor: pointer;
+}
+
+#restart-button:hover {
+  background: rgba(249, 115, 22, 0.32);
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: #020617;
+}
+
+.help {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 14px;
+  color: #cbd5e1;
+}
+
+.help p {
+  margin: 0;
+}
+
+@media (max-width: 700px) {
+  .panel {
+    padding: 14px;
+    border-radius: 18px;
+  }
+
+  .hud {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .status {
+    text-align: left;
+  }
+
+  #restart-button {
+    width: 100%;
+  }
+
+  .help {
+    font-size: 0.95rem;
+    gap: 10px;
+  }
+}

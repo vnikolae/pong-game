@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pong Web</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="page">
+    <section class="panel">
+      <div class="hud">
+        <div class="scoreboard">
+          <span id="left-score">0</span>
+          <span class="divider">:</span>
+          <span id="right-score">0</span>
+        </div>
+        <div id="status" class="status">First to 7 wins</div>
+        <button id="restart-button" type="button">Restart</button>
+      </div>
+
+      <canvas id="game" width="900" height="540" aria-label="Pong game area"></canvas>
+
+      <div class="help">
+        <p><strong>Left:</strong> W / S</p>
+        <p><strong>Right:</strong> Arrow Up / Arrow Down</p>
+        <p><strong>Pause:</strong> Space</p>
+        <p><strong>Restart after win:</strong> Enter</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="./game.js"></script>
+</body>
+</html>
